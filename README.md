@@ -1,55 +1,24 @@
-# Berlin Wall Digital — Official Website Starter
+# Berlin Wall Digital website
 
-Production-oriented bilingual (French/English) static agency website. Zero runtime dependencies, no build step, deployable straight from Git to Netlify or GitHub Pages. Separate from Remotion and MoneyPrinterTurbo.
+Bilingual (French and English) static site for [berlinwalldigital.com](https://berlinwalldigital.com/), hosted on Netlify. No runtime or build dependencies: only Node 22.
 
-## Features
-- Responsive dark Tech Blue design, custom vector logo, accessible mobile navigation, subtle reveal animation (reduced motion supported)
-- French and English language switch, with bilingual services, company profile and project brief
-- Portfolio reference to `www.lacongolaise.com` (replace mock illustration and verify portfolio permission before final publication)
-- Interactive budget and project request form; no backend or database; client copies summary and opens BWD WhatsApp at `https://wa.me/243802782884`
-- `netlify.toml`, privacy-aware local form handling, SEO metadata and Open Graph SVG placeholder
+## Edit and preview
 
-## Preview locally (PowerShell)
-```powershell
-cd C:\AI\BWD\bwd-website
-py -3 -m http.server 8080
-```
-Open http://localhost:8080. Stop with Ctrl+C. You can also use VS Code Live Server.
+- All copy, links and services: `src/content.mjs`. Each text is `t('français', 'English')`.
+- Page structure: `build.mjs`. Look: `src/site.css`. Menu and project form: `src/site.js`.
+- `node scripts/check.mjs` builds into `dist/` and fails on a missing translation, a broken link or inline code that the security policy would block. Netlify runs the same command.
+- `npx serve dist` shows the result locally.
 
-## GitHub push (new repo)
-Create an **empty** GitHub repository called `bwd-website`, then:
-```powershell
-cd C:\AI\BWD\bwd-website
-git init
-git add .
-git commit -m "Launch BWD bilingual website"
-git branch -M main
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/bwd-website.git
-git push -u origin main
-```
-Replace YOUR_GITHUB_USERNAME. Do not run `git init` inside the existing Remotion project.
+Adding a service to `services` in `src/content.mjs` creates its French and English pages, menu entries, form option and sitemap entry.
 
-## Netlify deployment from Git
-- Netlify > Add new project > Import existing project > GitHub > select bwd-website.
-- Build command: **leave empty**. Publish directory: **`.`**.
-- Deploy; review the preview link before attaching any custom domain.
-- Connect your owned domain only after confirming ownership and current DNS records. No domain ownership is assumed.
+## Project form
 
-## GitHub Pages
-- For the project repository `username.github.io/bwd-website/`, use GitHub Pages > Deploy from branch > `main` / `/ (root)`. Static files do not require a workflow.
-- All local asset links are relative and work under a repository subpath.
+Submitting opens WhatsApp with the message already written. The visitor still presses Send there. The form also posts a copy to Netlify Forms, so a request is kept even if the visitor stops at that point.
 
-## Before real clients arrive
-- Replace the placeholder CSS artwork / example case study with approved, real project imagery; no unverified client results or testimonials have been invented.
-- Verify `https://www.lacongolaise.com/` is publicly reachable and that you have permission to use it as a portfolio reference.
-- Review all French/English copy, chosen contact link, favicon and social preview.
-- Test form copy/open flow on Android and iPhone; browsers may restrict clipboard and users must paste their brief manually.
-- This is a static site: it does **not** send, store or receive inquiries; WhatsApp interaction happens in WhatsApp itself.
-- If adding analytics, cookies, an actual form backend, CRM, or client-data collection later, update privacy notices and configuration accordingly.
+That copy works only after **Forms > Enable form detection** is switched on in Netlify, followed by a new deploy. Until then WhatsApp works alone and the page does not claim that a copy was received. Set an email notification under **Forms > Submission notifications**.
 
-## Files
-- `index.html` — structure and initial French text
-- `styles.css` — responsive layout, Tech Blue style and interactions
-- `script.js` — translations, navigation, animation, form brief builder
-- `assets/favicon.svg`, `assets/social-preview.svg` — vector identity
-- `netlify.toml` — Netlify static-site config
+If analytics, cookies or another place to store requests is added, update the privacy page and the security policy in `netlify.toml`.
+
+## Content rules
+
+No prices, client numbers, testimonials or guarantees are published without approval. `assets/` holds the original logo and hero image; the optimised copies are in `src/assets/`. Archivo is used under the SIL Open Font License.
