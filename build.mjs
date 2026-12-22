@@ -86,7 +86,7 @@ ${schema.map((s) => `<script type="application/ld+json">${JSON.stringify({ '@con
 <a class="skip" href="#main">${T(c.ui.skip)}</a>
 <header class="top">
 <div class="wrap top-row">
-<a class="logo" href="${url('home')}"><img src="${asset('assets/logo-dark.webp')}" alt="Berlin Wall Digital" width="154" height="46"></a>
+<a class="logo" href="${url('home')}"><img src="${asset('assets/logo-dark.webp')}" alt="Berlin Wall Digital" width="154" height="45"></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" hidden>${T(c.ui.menu)}</button>
 <nav id="nav" class="nav" aria-label="${T(c.ui.menu)}">${nav}<a href="${url(key || 'home', other)}" lang="${other}" hreflang="${other}">${esc(c.ui.otherLang[lang])}</a><a class="btn btn-cyan" href="${briefUrl}">${T(c.ui.brief)}</a></nav>
 </div>
