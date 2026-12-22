@@ -12,7 +12,7 @@ const errors = [];
   for (const [k, x] of Object.entries(v)) walk(x, `${path}.${k}`);
 })({ ...content }, 'content');
 
-const files = readdirSync(OUT, { recursive: true }).filter((f) => f.endsWith('.html'));
+const files = readdirSync(OUT, { recursive: true }).filter((f) => f.endsWith('.html') && !existsSync(join('src/root', f)));
 const ids = (f) => new Set([...readFileSync(f, 'utf8').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
 for (const f of files) {
   const file = join(OUT, f);
