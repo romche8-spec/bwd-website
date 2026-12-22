@@ -6,6 +6,7 @@ Bilingual (French and English) static site for [berlinwalldigital.com](https://b
 
 - All copy, links and services: `src/content.mjs`. Each text is `t('français', 'English')`.
 - About page and guides: `src/guides.mjs`, same format. Change a guide's `date` when you change its content.
+- `src/root/`: files served unchanged at the site root. The `google….html` file proves ownership to Google Search Console, so keep it.
 - Page structure: `build.mjs`. Look: `src/site.css`. Menu and project form: `src/site.js`.
 - `node scripts/check.mjs` builds into `dist/` and fails on a missing translation, a broken link or inline code that the security policy would block. Netlify runs the same command.
 - `npx serve dist` shows the result locally.

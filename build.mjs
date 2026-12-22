@@ -12,6 +12,7 @@ const LANGS = ['fr', 'en'];
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(`${OUT}/assets`, { recursive: true });
 cpSync('src/assets', `${OUT}/assets`, { recursive: true });
+cpSync('src/root', OUT, { recursive: true }); // served unchanged at the site root
 const hashed = (name) => {
   const body = readFileSync(`src/${name}`);
   const [base, ext] = name.split('.');
