@@ -1,6 +1,8 @@
 // All site copy, French first. Every string has an English twin: scripts/check.mjs fails if one is missing.
 const t = (fr, en) => ({ fr, en });
 
+export * from './guides.mjs';
+
 export const WA = '243802782884';
 export const PHONE = '+243 802 782 884';
 export const SITE = 'https://berlinwalldigital.com';
@@ -26,9 +28,11 @@ export const ui = {
   privacy: t('Confidentialité', 'Privacy'),
   rights: t('Tous droits réservés.', 'All rights reserved.'),
   slogan: t('Brise les limites. Bâtis ta richesse.', 'Break barriers. Build wealth.'),
+  country: t('République démocratique du Congo', 'Democratic Republic of the Congo'),
   otherLang: t('English', 'Français'),
   follow: t('Suivre BWD', 'Follow BWD'),
   contact: t('Contact', 'Contact'),
+  guides: t('Guides', 'Guides'),
   city: t('Kinshasa, République démocratique du Congo', 'Kinshasa, Democratic Republic of the Congo'),
 };
 
@@ -36,7 +40,7 @@ export const home = {
   title: t('Berlin Wall Digital | Sites web, applications et IA à Kinshasa', 'Berlin Wall Digital | Websites, apps and AI in Kinshasa'),
   desc: t('Agence digitale à Kinshasa : sites web, applications, automatisation et IA, réseaux sociaux, vidéo et formations. Voyez une démonstration avant de décider.', 'Digital agency in Kinshasa: websites, applications, automation and AI, social media, video and training. See a demonstration before you decide.'),
   h1: t('Voyez votre projet avant de décider.', 'See your project before you decide.'),
-  lead: t('Berlin Wall Digital conçoit des sites web, des applications et des automatisations pour les entreprises et les institutions. Vous commencez par une démonstration ou une consultation, puis vous recevez une proposition écrite adaptée à votre budget.', 'Berlin Wall Digital builds websites, applications and automations for businesses and institutions. You start with a demonstration or a consultation, then receive a written proposal that fits your budget.'),
+  lead: t('Agence digitale basée à Kinshasa, Berlin Wall Digital conçoit des sites web, des applications et des automatisations pour les entreprises et les institutions. Vous commencez par une démonstration ou une consultation, puis vous recevez une proposition écrite adaptée à votre budget.', 'Based in Kinshasa, Berlin Wall Digital builds websites, applications and automations for businesses and institutions. You start with a demonstration or a consultation, then receive a written proposal that fits your budget.'),
   heroAlt: t('Deux professionnels en costume bleu devant un écran numérique montrant l’Afrique', 'Two professionals in blue suits in front of a digital screen showing Africa'),
   servicesTitle: t('Quel est votre projet ?', 'What do you want to build?'),
   methodTitle: t('Quatre étapes, sans surprise', 'Four steps, no surprises'),
@@ -76,6 +80,7 @@ export const home = {
 export const services = [
   { id: 'website', slug: t('sites-web', 'websites'), name: t('Sites web', 'Websites'),
     short: t('Un site rapide sur mobile, clair et sûr, qui transforme les visites en demandes.', 'A fast, clear and secure site that turns visits into enquiries.'),
+    desc: t('Création de sites web à Kinshasa par Berlin Wall Digital : rapides sur mobile, bilingues si besoin, reliés à WhatsApp. Démonstration avant tout devis.', 'Website design in Kinshasa by Berlin Wall Digital: fast on mobile, bilingual if needed, linked to WhatsApp. A demonstration before any quote.'),
     h1: t('Un site web qui vous amène des demandes', 'A website that brings you enquiries'),
     lead: t('Vos clients vous cherchent d’abord sur leur téléphone. Nous créons des sites légers, faciles à comprendre et conçus pour mener à un appel, un message ou une commande.', 'Your customers look you up on their phone first. We build light, easy-to-understand sites designed to lead to a call, a message or an order.'),
     get: [
@@ -88,6 +93,7 @@ export const services = [
       [t('Le site peut-il être bilingue ?', 'Can the site be bilingual?'), t('Oui, en français et en anglais, comme celui-ci.', 'Yes, in French and English, like this one.')]] },
   { id: 'app', slug: t('applications', 'applications'), name: t('Applications et plateformes', 'Apps and platforms'),
     short: t('Un outil sur mesure pour remplacer les cahiers, les fichiers Excel et les messages perdus.', 'A purpose-built tool to replace notebooks, spreadsheets and lost messages.'),
+    desc: t('Applications web sur mesure à Kinshasa : clients, dossiers, stocks et inscriptions réunis dans un seul outil. Berlin Wall Digital, en français et en anglais.', 'Custom web applications in Kinshasa: customers, files, stock and registrations in a single tool. Berlin Wall Digital, in French and English.'),
     h1: t('Une application faite pour votre façon de travailler', 'An application made for the way you work'),
     lead: t('Quand les fichiers se multiplient et que personne n’a la même version, il est temps d’avoir un seul outil. Nous le concevons à partir de vos tâches réelles.', 'When files multiply and nobody has the same version, it is time for a single tool. We design it around your real tasks.'),
     get: [
@@ -100,6 +106,7 @@ export const services = [
       [t('Fonctionne-t-elle sur téléphone ?', 'Does it work on a phone?'), t('Nos applications web s’utilisent dans le navigateur, sur téléphone comme sur ordinateur.', 'Our web applications run in the browser, on phones and computers alike.')]] },
   { id: 'automation', slug: t('automatisation-ia', 'automation-ai'), name: t('Automatisation et IA', 'Automation and AI'),
     short: t('Confiez les tâches répétitives à un système et gardez votre temps pour vos clients.', 'Hand repetitive work to a system and keep your time for customers.'),
+    desc: t('Automatisation et assistants IA pour entreprises et institutions à Kinshasa : réponses, relances, rapports et saisie, avec un contrôle humain.', 'Automation and AI assistants for businesses and institutions in Kinshasa: replies, follow-ups, reports and data entry, with human control.'),
     h1: t('Moins de tâches répétitives, plus de temps pour vos clients', 'Less repetitive work, more time for customers'),
     lead: t('Réponses aux questions courantes, relances, rapports, saisie : nous repérons ce qui vous prend du temps et nous automatisons ce qui peut l’être, avec un contrôle humain là où il compte.', 'Common questions, follow-ups, reports, data entry: we find what takes your time and automate what can be automated, with human control where it matters.'),
     get: [
@@ -112,6 +119,7 @@ export const services = [
       [t('Faut-il changer tous nos outils ?', 'Do we have to change all our tools?'), t('Non. Nous partons de ceux que vous utilisez déjà quand ils le permettent.', 'No. We start from the ones you already use wherever they allow it.')]] },
   { id: 'marketing', slug: t('reseaux-sociaux-publicite', 'social-media-advertising'), name: t('Réseaux sociaux et publicité', 'Social media and advertising'),
     short: t('Une présence régulière et des campagnes suivies, avec un rapport que vous comprenez.', 'A steady presence and monitored campaigns, with a report you can understand.'),
+    desc: t('Gestion des réseaux sociaux et publicité en ligne à Kinshasa : calendrier de contenus, campagnes suivies et rapport clair. Berlin Wall Digital.', 'Social media management and online advertising in Kinshasa: content calendar, monitored campaigns and a clear report. Berlin Wall Digital.'),
     h1: t('Une présence régulière, des campagnes suivies', 'A steady presence, campaigns you can follow'),
     lead: t('Publier de temps en temps ne suffit pas. Nous préparons vos contenus, gérons vos publicités et vous montrons ce qu’elles rapportent en messages et en demandes.', 'Posting now and then is not enough. We prepare your content, manage your ads and show you what they bring in messages and enquiries.'),
     get: [
@@ -124,6 +132,7 @@ export const services = [
       [t('Garantissez-vous un nombre de clients ?', 'Do you guarantee a number of customers?'), t('Non. Nous fixons des objectifs avec vous et nous mesurons les résultats réels.', 'No. We set goals with you and measure actual results.')]] },
   { id: 'video', slug: t('video', 'video'), name: t('Vidéo', 'Video'),
     short: t('Des vidéos courtes pour présenter, expliquer ou former, du script au montage.', 'Short videos to present, explain or train, from script to final edit.'),
+    desc: t('Production de vidéos d’entreprise à Kinshasa : script, tournage ou avatar IA, voix, montage et sous-titres. Berlin Wall Digital, en français et en anglais.', 'Business video production in Kinshasa: script, filming or AI avatar, voice, editing and subtitles. Berlin Wall Digital, in French and English.'),
     h1: t('Expliquez votre activité en une vidéo', 'Explain your business in one video'),
     lead: t('Une vidéo bien écrite fait gagner du temps à vos clients. Nous nous occupons du script, de l’image, de la voix et du montage, avec ou sans tournage.', 'A well-written video saves your customers time. We handle the script, visuals, voice and editing, with or without filming.'),
     get: [
@@ -136,6 +145,7 @@ export const services = [
       [t('Puis-je demander des corrections ?', 'Can I ask for changes?'), t('Oui. Le nombre de révisions est écrit dans la proposition.', 'Yes. The number of revisions is written in the proposal.')]] },
   { id: 'training', slug: t('formations', 'training'), name: t('Formations IA et données', 'AI and data training'),
     short: t('Des ateliers pratiques en français pour équipes, enseignants et étudiants.', 'Practical workshops for teams, teachers and students.'),
+    desc: t('Formations pratiques en IA et en données à Kinshasa pour équipes, enseignants et étudiants. Programme adapté au niveau du groupe. Berlin Wall Digital.', 'Practical AI and data training in Kinshasa for teams, teachers and students. Programme matched to the group’s level. Berlin Wall Digital.'),
     h1: t('Apprenez l’IA et les données par la pratique', 'Learn AI and data by doing'),
     lead: t('Vos équipes apprennent sur des exemples proches de leur travail et repartent avec des méthodes qu’elles peuvent appliquer le lendemain.', 'Your team learns on examples close to their own work and leaves with methods they can apply the next day.'),
     get: [

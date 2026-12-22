@@ -143,9 +143,12 @@ legend{padding:0;font:800 1.55rem/1.2 Archivo,Arial,sans-serif;font-stretch:112%
 .others a{display:block;padding:.5rem 0}
 .prose{max-width:46rem;margin-left:max(1.5rem,calc((100vw - 76rem)/2))}
 .prose h2{font-size:1.5rem;margin:2.2rem 0 .6rem}.prose h2:first-child{margin-top:0}
+.prose ul{padding-left:1.2rem;list-style:disc}.prose li{margin:.55rem 0;padding-left:.3rem}.prose .hint{margin-top:2.2rem}.prose .actions{margin-top:1.4rem}
+.tel{white-space:nowrap}
+.stack>p+p{margin-top:1.2rem}
 
 .foot{background:#000c30;color:#d3e1ff;padding-block:3.5rem 2rem}
-.foot-grid{display:grid;grid-template-columns:5fr 4fr 3fr 2fr;gap:2.5rem}
+.foot-grid{display:grid;grid-template-columns:4fr 3fr 3fr 4fr 2fr;gap:2.5rem}
 .foot h2{font-size:1rem;font-stretch:100%;letter-spacing:0;color:#fff;margin-bottom:.5rem}
 .foot a{text-decoration:none;display:inline-block;padding:.3rem 0}.foot a:hover{text-decoration:underline}
 .slogan{font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.15;font-weight:800;font-stretch:116%;color:#fff;max-width:14em}
