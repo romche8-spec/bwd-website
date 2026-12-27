@@ -24,7 +24,7 @@ for (const f of files) {
   const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
   for (const s of html.matchAll(/srcset="([^"]+)"/g)) refs.push(...s[1].split(',').map((x) => x.trim().split(' ')[0]));
   for (const r of refs) {
-    if (/^https?:/.test(r)) continue;
+    if (/^(https?|mailto|tel):/.test(r)) continue;
     const [path, hash] = r.split('#');
     let target = !path ? file : normalize(path.startsWith('/') ? join(OUT, path) : join(dirname(file), path));
     if (existsSync(target) && statSync(target).isDirectory()) target = join(target, 'index.html');

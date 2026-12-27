@@ -2,6 +2,7 @@
 const t = (fr, en) => ({ fr, en });
 
 export * from './guides.mjs';
+export * from './lacongolaise.mjs';
 
 export const WA = '243802782884';
 export const PHONE = '+243 802 782 884';
@@ -55,10 +56,13 @@ export const home = {
     { name: 'ETS LIPN', url: 'https://etslipn.com/', img: 'ets-lipn.webp',
       text: t('Entreprise de transport, d’approvisionnement et d’agro-business basée à Kalemie. Le site présente ses expertises et mène le visiteur vers une demande de devis.', 'A transport, supply and agribusiness company based in Kalemie. The site presents its expertise and leads visitors to a quote request.'),
       alt: t('Page d’accueil du site ETS LIPN, avec camions et conteneurs au bord d’un lac', 'ETS LIPN home page, with trucks and containers beside a lake') },
-    { name: 'La Congolaise', url: 'https://www.lacongolaise.com/',
-      text: t('Société multisectorielle présente à Kinshasa et Kolwezi : logistique minière, énergie, télécoms et formation réunies sur un seul site.', 'A multi-sector company in Kinshasa and Kolwezi: mining logistics, energy, telecoms and training brought together on one site.') },
+    { name: 'La Congolaise', url: 'https://www.lacongolaise.com/', page: 'congolaise', img: 'la-congolaise.webp',
+      text: t('Société multisectorielle présente à Kinshasa et Kolwezi. La nouvelle version présente ses six pôles, en français et en anglais, et chacun ouvre une conversation WhatsApp avec l’entreprise.', 'A multi-sector company in Kinshasa and Kolwezi. The new version presents its six divisions in French and English, and each one opens a WhatsApp conversation with the company.'),
+      alt: t('Nouvelle page d’accueil de La Congolaise, avec une photo de sa présentation au Business Leaders Forum', 'New La Congolaise home page, with a photo of its presentation at the Business Leaders Forum') },
   ],
   visit: t('Visiter le site', 'Visit the site'),
+  visitNew: t('Voir la nouvelle version', 'See the new version'),
+  visitCurrent: t('Site actuel', 'Current site'),
   forTitle: t('Pour qui travaillons-nous ?', 'Who do we work with?'),
   sectors: [
     [t('PME et entreprises', 'Small and established businesses'), t('Être trouvé en ligne, recevoir des demandes et suivre ses clients.', 'Get found online, receive enquiries and keep track of customers.')],
