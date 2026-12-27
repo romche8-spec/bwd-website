@@ -33,15 +33,14 @@ const paths = {
   thanks: { fr: 'merci/', en: 'en/thank-you/' },
 };
 for (const s of [...c.services, ...c.guides, { id: 'about', slug: c.about.slug }]) paths[s.id] = { fr: `${s.slug.fr}/`, en: `en/${s.slug.en}/` };
+paths.congolaise = { fr: `${c.congolaise.slug.fr}/`, en: `${c.congolaise.slug.en}/` };
 
 const wa = (text) => `https://wa.me/${c.WA}?text=${encodeURIComponent(text)}`;
 const waIcon = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.2 20.4l1.4-4.6a8.5 8.5 0 1 1 15.9-4.2Z"/><path fill="currentColor" d="M8.7 7.6c-.7.6-1 1.4-.7 2.4.7 2.500 3.500 5.300 6 6 1 .3 1.800 0 2.400-.7l.5-1.100-2.300-1.300-1 1c-1.500-.6-2.600-1.700-3.200-3.200l1-1-1.300-2.400-1.400.3Z"/></svg>';
 
-function page({ key, lang, title, desc, main, schema = [], noindex = false, absolute = false }) {
-  const other = lang === 'fr' ? 'en' : 'fr';
+// Relative links keep the site portable; the 404 page is served at any depth so it needs absolute ones.
+function linker(key, lang, absolute = false) {
   const here = key ? paths[key][lang] : '';
-  const T = (o) => esc(typo(o[lang], lang));
-  // Relative links keep the site portable; the 404 page is served at any depth so it needs absolute ones.
   const asset = (f) => (absolute ? `/${f}` : posix.relative(here || '.', f) || f);
   const url = (k, l = lang, hash = '') => {
     if (absolute) return `/${paths[k][l]}${hash}`;
@@ -49,6 +48,13 @@ function page({ key, lang, title, desc, main, schema = [], noindex = false, abso
     const rel = posix.relative(here || '.', paths[k][l] || '.');
     return `${rel ? `${rel}/` : './'}${PREVIEW ? 'index.html' : ''}${hash}`;
   };
+  return { asset, url };
+}
+
+function page({ key, lang, title, desc, main, schema = [], noindex = false, absolute = false }) {
+  const other = lang === 'fr' ? 'en' : 'fr';
+  const T = (o) => esc(typo(o[lang], lang));
+  const { asset, url } = linker(key, lang, absolute);
   const ctx = { lang, T, asset, url };
   const abs = (l) => `${c.SITE}/${key ? paths[key][l] : ''}`;
   const briefHash = c.services.some((s) => s.id === key) || key === 'home' ? '#contact' : null;
@@ -169,7 +175,7 @@ const homeMain = (ctx) => {
 <div class="breach"><img src="${asset('assets/hero-1032.webp')}" srcset="${asset('assets/hero-640.webp')} 640w, ${asset('assets/hero-1032.webp')} 1032w" sizes="(max-width: 900px) 100vw, 56vw" width="1032" height="941" alt="${T(h.heroAlt)}" fetchpriority="high"><div class="slabs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></section>
 <section class="section" id="services"><div class="wrap"><h2>${T(h.servicesTitle)}</h2></div><div class="wall">${c.services.map((s) => `<a class="block" href="${url(s.id)}"><h3>${T(s.name)}</h3><p>${T(s.short)}</p></a>`).join('')}</div></section>
 <section class="section method" id="approach"><div class="wrap"><h2>${T(h.methodTitle)}</h2><ol class="steps">${h.steps.map(([a, b]) => `<li><h3>${T(a)}</h3><p>${T(b)}</p></li>`).join('')}</ol></div></section>
-<section class="section" id="work"><div class="wrap"><h2>${T(h.workTitle)}</h2><div class="work">${h.work.map((w) => `<article${w.img ? ' class="shot"' : ''}>${w.img ? `<img src="${asset(`assets/${w.img}`)}" width="1280" height="800" loading="lazy" alt="${T(w.alt)}">` : ''}<div><h3>${esc(w.name)}</h3><p>${T(w.text)}</p><a href="${w.url}" target="_blank" rel="noopener" aria-label="${T(h.visit)} ${esc(w.name)}">${T(h.visit)}</a></div></article>`).join('')}</div></div></section>
+<section class="section" id="work"><div class="wrap"><h2>${T(h.workTitle)}</h2><div class="work">${h.work.map((w) => `<article${w.img ? ' class="shot"' : ''}>${w.img ? `<img src="${asset(`assets/${w.img}`)}" width="1280" height="800" loading="lazy" alt="${T(w.alt)}">` : ''}<div><h3>${esc(w.name)}</h3><p>${T(w.text)}</p>${w.page ? `<a href="${url(w.page)}">${T(h.visitNew)}</a> ` : ''}<a href="${w.url}" target="_blank" rel="noopener" aria-label="${T(w.page ? h.visitCurrent : h.visit)} ${esc(w.name)}">${T(w.page ? h.visitCurrent : h.visit)}</a></div></article>`).join('')}</div></div></section>
 <section class="section sectors" id="about"><div class="wrap split"><h2>${T(h.forTitle)}</h2><dl>${h.sectors.map(([a, b]) => `<div><dt>${T(a)}</dt><dd>${T(b)}</dd></div>`).join('')}</dl></div></section>
 ${faqBlock(ctx, h.faqTitle, h.faq)}
 ${linkList(ctx, c.guidesUi.title, c.guides)}
@@ -205,6 +211,59 @@ const aboutMain = (ctx) => {
 ${linkList(ctx, c.ui.navServices, c.services)}`;
 };
 
+// La Congolaise: a client site with its own header, footer and contacts. It stays out of search results so it does not compete with the official site.
+function clientPage(lang) {
+  const k = c.congolaise;
+  const other = lang === 'fr' ? 'en' : 'fr';
+  const { asset, url } = linker('congolaise', lang);
+  const T = (o) => esc(typo(o[lang], lang));
+  const chat = (text) => `https://wa.me/${k.wa}?text=${encodeURIComponent(text)}`;
+  const hello = chat(typo(k.hello[lang], lang));
+  const waLink = (cls, label) => `<a class="btn ${cls}" href="${hello}" target="_blank" rel="noopener">${waIcon}${label}</a>`;
+  const rows = (items) => `<dl>${items.map(([a, b]) => `<div><dt>${T(a)}</dt><dd>${T(b)}</dd></div>`).join('')}</dl>`;
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${T(k.title)}</title>
+<meta name="description" content="${T(k.desc)}">
+<meta name="theme-color" content="#001348">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/webp" href="${asset('assets/lc-logo.webp')}">
+<link rel="preload" as="font" type="font/woff2" href="${asset('assets/archivo.woff2')}" crossorigin>
+<link rel="stylesheet" href="${asset(CSS)}">
+<script src="${asset(JS)}" defer></script>
+</head>
+<body class="client">
+<a class="skip" href="#main">${T(c.ui.skip)}</a>
+<div class="strip"><div class="wrap"><span>${T(k.strip)}</span><span><a href="${url('home', lang, '#work')}">${T(k.stripBack)}</a><a href="${k.official}" target="_blank" rel="noopener">${T(k.stripOfficial)}</a></span></div></div>
+<header class="top">
+<div class="wrap top-row">
+<a class="logo" href="#main"><img src="${asset('assets/lc-logo.webp')}" alt="" width="62" height="55"><span>La Congolaise<small>RDC SARL</small></span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" hidden>${T(c.ui.menu)}</button>
+<nav id="nav" class="nav" aria-label="${T(c.ui.menu)}">${k.nav.map(([h, n]) => `<a href="${h}">${T(n)}</a>`).join('')}<a href="${url('congolaise', other)}" lang="${other}" hreflang="${other}">${esc(c.ui.otherLang[lang])}</a><a class="btn btn-cyan" href="#contact">${T(k.cta)}</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="hero"><div class="hero-text"><h1>${T(k.h1)}</h1><p>${T(k.lead)}</p><div class="actions"><a class="btn btn-cyan" href="#contact">${T(k.cta)}</a>${waLink('btn-line', T(k.talk))}</div></div>
+<div class="breach"><img src="${asset('assets/lc-presentation.webp')}" width="1000" height="563" alt="${T(k.heroAlt)}" fetchpriority="high"><div class="slabs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></section>
+<section class="section" id="apropos"><div class="wrap split"><h2>${T(k.aboutTitle)}</h2>${rows(k.about)}</div></section>
+<section id="services"><div class="wrap"><h2>${T(k.divisionsTitle)}</h2></div><div class="wall">${k.divisions.map(([n, d]) => `<a class="block" href="${chat(`${typo(k.askAbout[lang], lang)} ${n[lang]}`)}" target="_blank" rel="noopener"><h3>${T(n)}</h3><p>${T(d)}</p></a>`).join('')}</div></section>
+<section class="section"><div class="wrap split"><h2>${T(k.fieldTitle)}</h2>${rows(k.field)}</div></section>
+<section class="section method" id="produits"><div class="wrap"><h2>${T(k.productTitle)}</h2><p class="intro">${T(k.productLead)}</p><ul class="trio">${k.product.map(([a, b]) => `<li><h3>${T(a)}</h3><p>${T(b)}</p></li>`).join('')}</ul></div></section>
+<section class="section" id="evenements"><div class="wrap event"><img src="${asset('assets/lc-forum.webp')}" width="1064" height="798" loading="lazy" alt="${T(k.eventAlt)}"><div><h2>${T(k.eventTitle)}</h2><p>${T(k.event)}</p></div></div></section>
+<section class="voice"><figure class="wrap"><blockquote>${T(k.quote)}</blockquote><figcaption><strong>${esc(k.quoteName)}</strong><br>${T(k.quoteRole)}</figcaption></figure></section>
+<section class="contact" id="contact"><div class="wrap contact-grid"><div class="contact-side"><h2>${T(k.contactTitle)}</h2><p>${T(k.contactLead)}</p><div class="actions">${waLink('btn-cyan', 'WhatsApp')}</div></div>
+<dl><div><dt>${T(k.phoneLabel)}</dt><dd><a class="tel" href="tel:+${k.wa}">${k.phone}</a></dd></div><div><dt>${T(k.emailLabel)}</dt><dd><a href="mailto:${k.email}">${k.email}</a></dd></div><div><dt>${T(k.officesLabel)}</dt><dd>${T(k.offices)}</dd></div></dl></div></section>
+</main>
+<footer class="foot"><div class="wrap"><p class="slogan">${T(k.tagline)}</p><div class="foot-end"><span>La Congolaise RDC SARL</span><a href="${url('home')}">${T(k.strip)}</a></div></div></footer>
+<div class="bar"><a class="btn btn-cyan" href="#contact">${T(k.cta)}</a>${waLink('btn-line', 'WhatsApp')}</div>
+</body>
+</html>
+`;
+}
+
 const write = (file, html) => { mkdirSync(dirname(`${OUT}/${file}`), { recursive: true }); writeFileSync(`${OUT}/${file}`, html); };
 const faqSchema = (items, lang) => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q[lang], acceptedAnswer: { '@type': 'Answer', text: a[lang] } })) });
 
@@ -224,9 +283,10 @@ for (const lang of LANGS) {
   write(`${paths.privacy[lang]}index.html`, page({ key: 'privacy', lang, title: { fr: `${p.title.fr} | Berlin Wall Digital`, en: `${p.title.en} | Berlin Wall Digital` }, desc: p.desc, main: (ctx) => `${plain(p.title, () => `<p>${ctx.T(p.desc)}</p>`)(ctx)}<section class="section"><div class="wrap prose">${p.body.map(([a, b]) => `<h2>${ctx.T(a)}</h2><p>${ctx.T(b)}</p>`).join('')}</div></section>` }));
   write(`${paths.thanks[lang]}index.html`, page({ key: 'thanks', lang, noindex: true, title: c.thanks.title, desc: c.thanks.text, main: plain(c.thanks.title, (ctx) => `<p>${ctx.T(c.thanks.text)}</p><div class="actions">${waButton(ctx, 'btn-cyan')}</div>`) }));
 }
+for (const lang of LANGS) write(`${paths.congolaise[lang]}index.html`, clientPage(lang));
 write('404.html', page({ key: null, lang: 'fr', noindex: true, absolute: true, title: c.missing.title, desc: c.missing.text, main: (ctx) => `<section class="page-hero"><div class="wrap"><h1>${ctx.T(c.missing.title)}</h1><p>${ctx.T(c.missing.text)}</p><p lang="en">${c.missing.title.en}. ${c.missing.text.en}</p><div class="actions"><a class="btn btn-cyan" href="/">${ctx.T(c.ui.home)}</a>${waButton(ctx)}</div></div></section>` }));
 
-const indexed = Object.entries(paths).filter(([k]) => k !== 'thanks').map(([, p]) => p);
+const indexed = Object.entries(paths).filter(([k]) => !['thanks', 'congolaise'].includes(k)).map(([, p]) => p);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${indexed.flatMap((p) => LANGS.map((l) => `<url><loc>${c.SITE}/${p[l]}</loc>${LANGS.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${c.SITE}/${p[x]}"/>`).join('')}</url>`)).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${c.SITE}/sitemap.xml\n`);
 console.log(`Built ${LANGS.length * Object.keys(paths).length + 1} pages into ${OUT}/`);

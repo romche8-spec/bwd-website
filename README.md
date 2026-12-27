@@ -24,3 +24,7 @@ If analytics, cookies or another place to store requests is added, update the pr
 ## Content rules
 
 No prices, client numbers, testimonials or guarantees are published without approval. `assets/` holds the original logo and hero image; the optimised copies are in `src/assets/`. Archivo is used under the SIL Open Font License.
+
+## La Congolaise site
+
+The rebuilt La Congolaise site is served at `/realisations/la-congolaise/` and `/en/work/la-congolaise/`. Its text and contacts are in `src/lacongolaise.mjs`, its structure is `clientPage` in `build.mjs`. It is marked `noindex` and left out of the sitemap so that it does not compete with lacongolaise.com in search results.
